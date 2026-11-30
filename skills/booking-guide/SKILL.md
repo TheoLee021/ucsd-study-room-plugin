@@ -19,7 +19,7 @@ You have MCP tools for study rooms at three UCSD locations. They sit on two book
 - `book_room(date, start_time, end_time, room_name)` — Book a specific room
 - `my_events(cancel_links?, include_past?)` — List current reservations at every location
 - `cancel_reservation(reservation_id?, date?, reason?, room_name?, cancel_link?)` — Cancel one reservation
-- `login(username, password)` — Authenticate (UCSD SSO + Duo Push, runs headlessly — no browser window)
+- `login()` — Check the UCSD login and renew it if it has expired. Takes no arguments: it uses the credentials saved on the user's machine (UCSD SSO + Duo Push, runs headlessly — no browser window)
 
 ## Booking Flow
 
@@ -75,7 +75,8 @@ If you call without the link, nothing is cancelled and the tool tells you a link
 
 ## Error Handling
 
-- If a tool returns "Session expired", call `login` first, then retry. Price Center calls and every booking need a login; library search and cancelling by link do not
-- If a search or list comes back with a note that Price Center was left out because login is required, offer to log in rather than treating the whole call as failed
-- **Before calling `login`**, tell the user that login is starting: it runs in the background with no window and can take up to 90 seconds, and they need to approve the Duo Push on their phone. Without this message the user sees nothing while waiting.
-- If `login` fails with "SSO login failed: ...", show the user the reason as-is; do not retry with the same credentials
+- **Never ask the user for their UCSD password**, and never run `study-room login` for them. No tool takes a password: the user types it only in their own terminal
+- If a tool returns "Session expired", no credentials are saved on this machine. Ask the user to run `uvx --from ucsd-study-room study-room login` themselves in a separate terminal window, and retry once they say it is done. Price Center calls and every booking need a login; library search and cancelling by link do not
+- If a search or list comes back with a note that Price Center was left out because login is required, call `login` rather than treating the whole call as failed: it renews the session or says what the user has to do
+- **Before calling `login`**, tell the user that the login is being checked: if it has expired, logging in again runs in the background with no window and can take up to 90 seconds, and they need to approve the Duo Push on their phone. Without this message the user sees nothing while waiting.
+- If `login` fails with "SSO login failed: ...", show the user the reason as-is and do not retry. If their password has changed, they run the terminal command above again
