@@ -1,7 +1,7 @@
 {
   "name": "ucsd-study-room",
   "description": "UCSD study room booking via AI — search, book, cancel, and manage reservations at Price Center, Geisel Library, and WongAvery Library",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": {
     "name": "Theo Lee",
     "email": "thl030@ucsd.edu"
